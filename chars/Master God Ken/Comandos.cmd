@@ -548,6 +548,15 @@ time=1
 ;===============================================================================
 [Statedef -1]
 ;===============================================================================
+[State -1, Master Shinkuu Hadouken - High Priority]
+type=ChangeState
+value=1611
+triggerall=command="MSHK"
+triggerall=var(59)<=0&&roundstate=2&&statetype!=A
+triggerall=power>=3000
+trigger1=ctrl
+trigger2=movecontact
+
 [State -1]
 type=ChangeState
 trigger1=IsHelper(9741)
@@ -1330,15 +1339,6 @@ trigger4=stateno=3022&&numtarget(3022)&&animelemtime(2)>=4&&random<50
 trigger5=stateno=3448&&movehit&&animelemtime(17)>=0&&random<150
 trigger5=(stateno=[1000,4999])&&numhelper(stateno+5)&&var(10)<=6&&stateno!=3774
 trigger5=helper(stateno+5),var(3)&&random<75
-
-[State -1]
-type=ChangeState
-value=1611
-triggerall=command="MSHK"
-triggerall=var(59)<=0&&statetype!=A
-triggerall=power>=3000
-trigger1=ctrl
-trigger2=movecontact
 
 [State -1]
 type=changestate

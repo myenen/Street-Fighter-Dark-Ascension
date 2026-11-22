@@ -27,6 +27,16 @@ buffer.time = 1
 buffer.hitpause = 1
 buffer.pauseend = 1
 
+; Street Fighter: Dark Ascension universal emergency recovery.
+; Available to human-controlled fighters three times per round at 20% life or lower.
+[Command]
+name = "DarkAscensionRecovery"
+command = D, D, D, s
+time = 30
+buffer.time = 1
+buffer.hitpause = 1
+buffer.pauseend = 1
+
 [Command]
 name = "holdfwd"
 command =

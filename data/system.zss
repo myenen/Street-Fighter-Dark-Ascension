@@ -44,6 +44,22 @@ mapSet{map: "_iksys_dustposz"; value: pos z}
 if !isHelper && roundTime = 0 {
 	map(_iksys_lifeRecoveryValue) := 0;
 	map(_iksys_lifeRecoveryFlag) := 0;
+	map(_sfdark_emergencyRecoveryUsed) := 0;
+}
+
+# Dark Ascension emergency recovery
+# Human players can restore life to 50% up to three times per round when at 20% life or lower.
+if !isHelper
+&& aiLevel = 0
+&& roundState = 2
+&& alive
+&& life > 0
+&& life <= ceil(lifeMax * 0.20)
+&& map(_sfdark_emergencyRecoveryUsed) < 3
+&& command = "DarkAscensionRecovery" {
+	lifeSet{value: ceil(lifeMax * 0.50)}
+	palFx{time: 30; add: 40, 160, 40; mul: 256, 384, 256; sinadd: 40, 95, 40, 8}
+	map(_sfdark_emergencyRecoveryUsed) := map(_sfdark_emergencyRecoveryUsed) + 1;
 }
 
 # Turns/Survival life recovery

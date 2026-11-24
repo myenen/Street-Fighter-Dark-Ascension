@@ -3,6 +3,14 @@
 #===============================================================================
 [StateDef -4]
 
+# Dark Ascension player damage bonus. Set to 100 to disable.
+# Base attack is separate from each fighter's combo scaling.
+if !isHelper {
+	let playerAttackPercent = 125;
+	let baseAttack = const(data.attack);
+	ModifyPlayer{attack: ifelse(aiLevel = 0, round($baseAttack * $playerAttackPercent / 100.0, 0), $baseAttack)}
+}
+
 if pauseTime = 0 {
 	# For backward compatibility, x and z-axis get hit acceleration must be handled here
 	# TODO: These cases should maybe use the state number constants

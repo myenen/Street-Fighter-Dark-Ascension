@@ -38,6 +38,12 @@ buffer.hitpause = 1
 buffer.pauseend = 1
 
 [Command]
+name = "DarkAscensionParry"
+command = /F, z+c
+time = 1
+buffer.time = 1
+
+[Command]
 name = "holdfwd"
 command =
 time = 1

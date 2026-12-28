@@ -160,6 +160,19 @@ command = x, x, F+a+z
 time = 32
 
 [Command]
+name = "reverse_demon"
+command = x, x, B, a, z
+time = 48
+[Command]
+name = "reverse_demon"
+command = x, x, B, a+z
+time = 40
+[Command]
+name = "reverse_demon"
+command = x, x, B+a+z
+time = 32
+
+[Command]
 name = "HCF_pp"
 command = ~B, $D, F, x+y
 time = 18
@@ -863,9 +876,9 @@ trigger21 = helper(7), numtarget
 
 [State -1]
 type = ChangeState
-value = 3890
+value = ifelse(command = "reverse_demon", 3894, 3890)
 triggerall = !AILevel
-triggerall = command = "sshinshun"
+triggerall = command = "sshinshun" || command = "reverse_demon"
 triggerall = power >= 3000 && var(10) <= 0
 triggerall = statetype != A
 trigger1 = ctrl || (stateno = [40, 41])

@@ -63,6 +63,47 @@ trigger1 = parent, ctrl = 1
 trigger1 = time >= 50
 
 [Statedef -3]
+; Ogre EX Final ported supers - restrained CPU access
+[State -3, AI Iori Energy Geyser]
+type = ChangeState
+value = 60030
+triggerall = var(20) = 1
+triggerall = power >= 1000
+triggerall = statetype != A
+triggerall = ctrl
+triggerall = P2BodyDist X = [75,220]
+trigger1 = random < 35
+
+[State -3, AI Messatsu Gou Rassen]
+type = ChangeState
+value = 60020
+triggerall = var(20) = 1
+triggerall = power >= 1000
+triggerall = statetype != A
+triggerall = ctrl
+triggerall = P2BodyDist X < 115
+trigger1 = random < 35
+
+[State -3, AI Metsu Gou Shinryu Moonlight]
+type = ChangeState
+value = 60010
+triggerall = var(20) = 1
+triggerall = power >= 1000
+triggerall = statetype != A
+triggerall = ctrl
+triggerall = P2BodyDist X < 75
+trigger1 = random < 25
+
+[State -3, AI Metsu Gou Shoryuken]
+type = ChangeState
+value = 60000
+triggerall = var(20) = 1
+triggerall = power >= 1000
+triggerall = statetype != A
+triggerall = ctrl
+triggerall = P2BodyDist X < 65
+trigger1 = random < 40
+
 [State -3]
 type = Helper
 trigger1 = NumHelper(9999) = 0

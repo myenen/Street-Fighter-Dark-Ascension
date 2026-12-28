@@ -9,6 +9,19 @@ sparkno = 0,7        ;Default spark number
 guard.sparkno = 0,20 ;Default guard spark number
 KO.echo = 1          ;1 to enable echo on KO
 
+[Quotes]
+victory0 = "I am the Supreme Master of the Fist!"
+victory1 = "Fade to nothingness! Your weakness disgusts me!"
+victory2 = "I am power made flesh. Feel how weak you truly are!"
+victory3 = "Go beyond your limits or remain among the weak forever."
+victory4 = "One must defeat one's own shadow or be condemned to nothingness."
+victory5 = "I consumed the Satsui no Hado itself!"
+victory6 = "Your past sins, not my fists, destroyed you."
+victory7 = "Each victory is another missed opportunity to die."
+victory8 = "Where I walk, I walk alone. Where I fight, I fight alone."
+victory9 = "Where is the one who can stand against me?"
+victory10 = "A true warrior enters the arena with all power at the ready."
+
 [Size]
 xscale = 1           ;Horizontal scaling factor.
 yscale = 1           ;Vertical scaling factor.

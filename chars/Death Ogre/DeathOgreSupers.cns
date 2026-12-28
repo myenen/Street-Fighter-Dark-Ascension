@@ -367,3 +367,527 @@ type = ChangeState
 trigger1 = Pos Y >= 0
 value = 1212
 ctrl = 0
+
+
+;==============================================================================
+; Ogre EX Final V1.0 ports, rebuilt for Death Ogre's existing SFF/palettes.
+;==============================================================================
+
+; Metsu Gou Shoryuken ---------------------------------------------------------
+[Statedef 60000]
+type = S
+movetype = A
+physics = N
+juggle = 8
+poweradd = -1000
+ctrl = 0
+anim = 1100
+velset = 0,0
+
+[State 60000, Super Pause]
+type = SuperPause
+trigger1 = Time = 0
+time = 28
+movetime = 28
+anim = -1
+sound = S3,3
+darken = 1
+
+[State 60000, Red Background]
+type = BGPalFX
+trigger1 = Time = 0
+time = 28
+add = -30,-55,-55
+mul = 170,80,80
+color = 150
+
+[State 60000, Invulnerability]
+type = NotHitBy
+trigger1 = Time < 18
+value = SCA
+time = 1
+
+[State 60000, Red Trail]
+type = AfterImage
+trigger1 = Time = 0
+time = 45
+length = 14
+palbright = 45,0,0
+palcontrast = 220,70,70
+palmul = .85,.32,.32
+timegap = 1
+framegap = 2
+trans = add1
+
+[State 60000, First Blow]
+type = HitDef
+trigger1 = AnimElem = 1
+attr = S, HA
+animtype = Heavy
+damage = 55,10
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 8,10
+sparkno = S7004
+sparkxy = -20,-62
+hitsound = S20,2
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 28
+ground.velocity = -1,-2
+air.velocity = -1,-2
+fall = 0
+air.fall = 0
+
+[State 60000, Second Blow]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, HA
+animtype = Heavy
+damage = 65,10
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 9,11
+sparkno = S7004
+sparkxy = -24,-70
+hitsound = S20,2
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 30
+ground.velocity = -1,-3
+air.velocity = -1,-3
+fall = 0
+air.fall = 0
+
+[State 60000, Rise]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 60001
+
+[Statedef 60001]
+type = A
+movetype = A
+physics = N
+juggle = 8
+ctrl = 0
+anim = 1101
+velset = 4,-9.5
+
+[State 60001, Protection]
+type = NotHitBy
+trigger1 = Time < 10
+value = SCA
+time = 1
+
+[State 60001, Rising Hits]
+type = HitDef
+trigger1 = Time = 0
+trigger2 = Time = 4
+trigger3 = Time = 8
+attr = A, HA
+animtype = Up
+damage = ifelse(Time < 8,40,120),10
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 6,7
+sparkno = S7004
+sparkxy = -20,-80
+hitsound = S20,2
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 25
+ground.velocity = -4,-10
+air.velocity = -4,-10
+fall = ifelse(Time < 8,0,1)
+air.fall = ifelse(Time < 8,0,1)
+fall.recover = 0
+
+[State 60001, Shake]
+type = EnvShake
+trigger1 = Time = 8
+time = 16
+freq = 110
+ampl = -7
+
+[State 60001, Recover]
+type = ChangeState
+trigger1 = Time >= 17
+value = 1122
+
+; Metsu Gou Shinryu Moonlight -----------------------------------------------
+[Statedef 60010]
+type = S
+movetype = A
+physics = N
+juggle = 10
+poweradd = -1000
+ctrl = 0
+anim = 1100
+velset = 0,0
+
+[State 60010, Super Pause]
+type = SuperPause
+trigger1 = Time = 0
+time = 32
+movetime = 32
+anim = -1
+sound = S3,3
+darken = 1
+
+[State 60010, Moonlight]
+type = BGPalFX
+trigger1 = Time = 0
+time = 34
+add = 10,-35,-15
+mul = 150,70,125
+color = 160
+
+[State 60010, Invulnerability]
+type = NotHitBy
+trigger1 = Time < 22
+value = SCA
+time = 1
+
+[State 60010, Violet Trail]
+type = AfterImage
+trigger1 = Time = 0
+time = 60
+length = 18
+palbright = 50,0,25
+palcontrast = 220,65,165
+palmul = .85,.25,.60
+timegap = 1
+framegap = 1
+trans = add1
+
+[State 60010, Launcher]
+type = HitDef
+trigger1 = AnimElem = 1
+attr = S, HA
+animtype = Up
+damage = 60,10
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 10,12
+sparkno = S7004
+sparkxy = -18,-62
+hitsound = S20,2
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 35
+ground.velocity = -1,-5
+air.velocity = -1,-5
+fall = 0
+air.fall = 0
+
+[State 60010, Rise]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 60011
+
+[Statedef 60011]
+type = A
+movetype = A
+physics = N
+juggle = 12
+ctrl = 0
+anim = 1101
+velset = 2.2,-8.5
+
+[State 60011, Multi Rise]
+type = HitDef
+trigger1 = Time = 0
+trigger2 = Time = 3
+trigger3 = Time = 6
+trigger4 = Time = 9
+trigger5 = Time = 12
+attr = A, HA
+animtype = Up
+damage = ifelse(Time < 12,28,115),8
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 5,6
+sparkno = S7004
+sparkxy = -15,-86
+hitsound = S20,2
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 30
+ground.velocity = -2,-9
+air.velocity = -2,-9
+fall = ifelse(Time < 12,0,1)
+air.fall = ifelse(Time < 12,0,1)
+fall.recover = 0
+
+[State 60011, Moon Impact]
+type = EnvColor
+trigger1 = Time = 12
+value = 90,0,35
+time = 5
+under = 1
+
+[State 60011, Shake]
+type = EnvShake
+trigger1 = Time = 12
+time = 20
+freq = 120
+ampl = -8
+
+[State 60011, Recover]
+type = ChangeState
+trigger1 = Time >= 18
+value = 1122
+
+; Messatsu Gou Rassen --------------------------------------------------------
+[Statedef 60020]
+type = A
+movetype = A
+physics = N
+juggle = 12
+poweradd = -1000
+ctrl = 0
+anim = 3000
+velset = 4,-4
+
+[State 60020, Reset Spins]
+type = VarSet
+trigger1 = Time = 0
+v = 54
+value = 0
+
+[State 60020, Super Pause]
+type = SuperPause
+trigger1 = Time = 0
+time = 30
+movetime = 30
+anim = -1
+sound = S3,3
+darken = 1
+
+[State 60020, Crimson Spiral]
+type = AfterImage
+trigger1 = Time = 0
+time = 90
+length = 20
+palbright = 55,0,0
+palcontrast = 230,60,60
+palmul = .90,.22,.22
+timegap = 1
+framegap = 1
+trans = add1
+
+[State 60020, Protection]
+type = NotHitBy
+trigger1 = Time < 20
+value = SCA
+time = 1
+
+[State 60020, Spin Hit]
+type = HitDef
+trigger1 = AnimElem = 1
+attr = A, HA
+animtype = Heavy
+damage = ifelse(Var(54) < 3,38,105),8
+guardflag = MA
+hitflag = MAF
+priority = 7, Hit
+pausetime = 6,7
+sparkno = S7004
+sparkxy = -25,-55
+hitsound = S20,5
+guardsound = S20,6
+ground.type = High
+ground.hittime = 28
+ground.velocity = ifelse(Var(54) < 3,-1,-7),ifelse(Var(54) < 3,-2,-10)
+air.velocity = ifelse(Var(54) < 3,-1,-7),ifelse(Var(54) < 3,-2,-10)
+fall = ifelse(Var(54) < 3,0,1)
+air.fall = ifelse(Var(54) < 3,0,1)
+fall.recover = 0
+
+[State 60020, Spiral Motion]
+type = VelAdd
+trigger1 = 1
+y = .12
+
+[State 60020, Count Spin]
+type = VarAdd
+trigger1 = AnimTime = 0
+v = 54
+value = 1
+
+[State 60020, Repeat]
+type = ChangeAnim
+trigger1 = AnimTime = 0
+trigger1 = Var(54) < 4
+value = 3000
+
+[State 60020, Final Shake]
+type = EnvShake
+trigger1 = Var(54) = 3
+trigger1 = AnimElem = 1
+time = 16
+freq = 105
+ampl = -7
+
+[State 60020, Finish]
+type = ChangeState
+trigger1 = AnimTime = 0
+trigger1 = Var(54) >= 4
+value = 50
+
+[State 60020, Emergency Land]
+type = ChangeState
+trigger1 = Pos Y >= 0
+trigger1 = Time > 12
+value = 52
+
+; Iori Energy Geyser ---------------------------------------------------------
+[Statedef 60030]
+type = S
+movetype = A
+physics = N
+juggle = 8
+poweradd = -1000
+ctrl = 0
+anim = 2100
+velset = 0,0
+
+[State 60030, Super Pause]
+type = SuperPause
+trigger1 = Time = 0
+time = 32
+movetime = 32
+anim = -1
+sound = S3,3
+darken = 1
+
+[State 60030, Dark Red Stage]
+type = BGPalFX
+trigger1 = Time = 0
+time = 45
+add = -35,-70,-70
+mul = 175,65,65
+color = 130
+
+[State 60030, Invulnerability]
+type = NotHitBy
+trigger1 = Time < 24
+value = SCA
+time = 1
+
+[State 60030, Voice]
+type = PlaySnd
+trigger1 = Time = 0
+value = 23,1
+
+[State 60030, First Geyser]
+type = Projectile
+trigger1 = Time = 20
+projid = 60031
+projanim = 7004
+projhitanim = 7005
+projremanim = 7005
+projpriority = 9
+projremovetime = 12
+postype = p1
+offset = 35,-28
+velocity = 0,0
+attr = S, HP
+damage = 70,12
+animtype = Up
+guardflag = MA
+hitflag = MAF
+pausetime = 8,10
+sparkno = S7004
+hitsound = S20,5
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 30
+ground.velocity = -1,-6
+air.velocity = -1,-6
+fall = 0
+
+[State 60030, Second Geyser]
+type = Projectile
+trigger1 = Time = 27
+projid = 60032
+projanim = 7004
+projhitanim = 7005
+projremanim = 7005
+projpriority = 9
+projremovetime = 12
+postype = p1
+offset = 82,-28
+velocity = 0,0
+attr = S, HP
+damage = 75,12
+animtype = Up
+guardflag = MA
+hitflag = MAF
+pausetime = 8,10
+sparkno = S7004
+hitsound = S20,5
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 30
+ground.velocity = -1,-7
+air.velocity = -1,-7
+fall = 0
+
+[State 60030, Final Geyser]
+type = Projectile
+trigger1 = Time = 34
+projid = 60033
+projanim = 7004
+projhitanim = 7005
+projremanim = 7005
+projpriority = 9
+projremovetime = 14
+postype = p1
+offset = 132,-28
+velocity = 0,0
+attr = S, HP
+damage = 115,15
+animtype = Up
+guardflag = MA
+hitflag = MAF
+pausetime = 10,12
+sparkno = S7004
+hitsound = S20,5
+guardsound = S20,6
+ground.type = Low
+ground.hittime = 34
+ground.velocity = -6,-11
+air.velocity = -6,-11
+fall = 1
+air.fall = 1
+fall.recover = 0
+
+[State 60030, Geyser Flash]
+type = EnvColor
+trigger1 = Time = 20
+trigger2 = Time = 27
+trigger3 = Time = 34
+value = 70,0,0
+time = 3
+under = 1
+
+[State 60030, Geyser Shake]
+type = EnvShake
+trigger1 = Time = 20
+trigger2 = Time = 27
+trigger3 = Time = 34
+time = 12
+freq = 100
+ampl = -6
+
+[State 60030, Finish]
+type = ChangeState
+trigger1 = Time >= 55
+value = 0
+ctrl = 1

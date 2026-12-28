@@ -208,6 +208,27 @@ name = "AI_42"
 command = s, s, s, s, s, s, s, s
 time = 1
 
+; Ogre EX Final super ports
+[Command]
+name = "metsu_gou_shoryuken"
+command = ~D, DF, F, b+c
+time = 25
+
+[Command]
+name = "metsu_shinryu_moonlight"
+command = ~D, DB, B, b+c
+time = 25
+
+[Command]
+name = "messatsu_gou_rassen"
+command = ~D, DB, B, D, DB, B, a+b+c
+time = 40
+
+[Command]
+name = "iori_energy_geyser"
+command = ~D, DB, B, D, DB, B, x+y+z
+time = 40
+
 ;-| Super Motions |--------------------------------------------------------
 [Command]
 name = "hold_x"
@@ -934,6 +955,39 @@ time = 1
 ;---------------------------------------------------------------------------
 [Statedef -1]
 ;---------------------------------------------------------------------------
+; Ogre EX Final ports. Multi-button commands have priority over legacy motions.
+[State -1, Iori Energy Geyser]
+type = ChangeState
+value = 60030
+triggerall = command = "iori_energy_geyser"
+triggerall = power >= 1000
+triggerall = statetype != A
+trigger1 = ctrl = 1
+
+[State -1, Messatsu Gou Rassen]
+type = ChangeState
+value = 60020
+triggerall = command = "messatsu_gou_rassen"
+triggerall = power >= 1000
+triggerall = statetype != A
+trigger1 = ctrl = 1
+
+[State -1, Metsu Gou Shinryu Moonlight]
+type = ChangeState
+value = 60010
+triggerall = command = "metsu_shinryu_moonlight"
+triggerall = power >= 1000
+triggerall = statetype != A
+trigger1 = ctrl = 1
+
+[State -1, Metsu Gou Shoryuken]
+type = ChangeState
+value = 60000
+triggerall = command = "metsu_gou_shoryuken"
+triggerall = power >= 1000
+triggerall = statetype != A
+trigger1 = ctrl = 1
+
 ; Crimson Reaper - Level 3, light / medium / heavy sequence
 [State -1, Crimson Reaper 3K]
 type = ChangeState

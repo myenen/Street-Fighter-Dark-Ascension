@@ -29532,6 +29532,18 @@ ctrl = 1
 
 
 ;==============================================================================================
+; Reverse Demon routes into the shared cinematic and spends meter there.
+[Statedef 3894]
+type = S
+movetype = A
+physics = N
+ctrl = 0
+
+[State 3894, Start Demon]
+type = ChangeState
+trigger1 = 1
+value = 3890
+
 [Statedef 3890]
 type = S
 movetype = A
@@ -29541,6 +29553,12 @@ ctrl = 0
 anim = 3890
 velset = 0, 0
 facep2 = 1
+
+[State 3890, Latch Demon Variant]
+type = VarSet
+trigger1 = time = 0
+v = 58
+value = prevstateno = 3894
 
 [State 5]
 type = PosFreeze
@@ -29611,10 +29629,10 @@ type = ChangeAnim
 trigger1 = time = 30
 value = 3891
 
-[State 1]
-type = Velset
+[State 3890, Demon Dash]
+type = VelSet
 trigger1 = time = 30
-x = 5
+x = 8
 
 [State Do Not Guard]
 type = attackdist
@@ -29890,7 +29908,7 @@ scale = 1, (1.3333333 * gameheight / gamewidth)
 type = targetLifeAdd
 trigger1 = time = 96
 trigger1 = !(time % 4)
-value = -450
+value = ifelse(var(58), -800, -450)
 kill = 0
 
 [State 4]
@@ -30154,7 +30172,7 @@ scale = 0.5, 0.5
 [State 4]
 type = targetLifeAdd
 trigger1 = animelem = 5
-value = -500
+value = ifelse(var(58), -750, -500)
 kill = 1
 
 [State 4]

@@ -11,6 +11,14 @@ if !isHelper {
 	ModifyPlayer{attack: ifelse(aiLevel = 0, round($baseAttack * $playerAttackPercent / 100.0, 0), $baseAttack)}
 }
 
+# Universal grounded parry. Normal movement keeps its original inputs.
+if !isHelper && aiLevel = 0 && roundState = 2 && alive && !inCustomState
+&& ctrl && moveType = I && (stateType = S || stateType = C)
+&& gameVar(pausetime) = 0 && gameVar(superpausetime) = 0
+&& command = "DarkAscensionParry" {
+	changeState{value: 69750; ctrl: 0}
+}
+
 if pauseTime = 0 {
 	# For backward compatibility, x and z-axis get hit acceleration must be handled here
 	# TODO: These cases should maybe use the state number constants
@@ -96,4 +104,31 @@ if !isHelper && win && roundState = 4 {
 	if life >= lifeMax {
 		map(_iksys_lifeRecoveryValue) := 0;
 	}
+}
+
+[StateDef 69750; type: S; movetype: I; physics: S; anim: 69750; ctrl: 0; velset: 0, 0;]
+
+if time = 0 {
+	reversalDef{
+		reversal.attr: SCA, AA, AP;
+		pausetime: 0, 15;
+		sparkno: 40;
+		sparkxy: 0, -50;
+		p1stateno: 69751;
+	}
+}
+if time >= 12 {
+	reversalDef{reversal.attr: }
+}
+if animTime = 0 {
+	changeState{value: 0; ctrl: 1}
+}
+
+[StateDef 69751; type: S; movetype: I; physics: S; anim: 69750; ctrl: 0; velset: 0, 0;]
+
+if time = 0 {
+	palFX{time: 8; add: 35, 95, 150}
+}
+if time >= 5 {
+	changeState{value: 0; ctrl: 1}
 }
